@@ -29,7 +29,7 @@ Para quitar los datos de ejemplo en tu instalación: borra `js/demo.js` y `js/da
 
 ## Actualizar la app instalada
 
-Cada vez que cambies archivos, sube el número de `VERSION` en `sw.js` (por ejemplo, de `porteria-v811` a `porteria-v812`). Así los dispositivos descargan la versión nueva y avisan: «Hay una versión nueva. Recarga la página».
+Cada vez que cambies archivos, sube el número de `VERSION` en `sw.js` (por ejemplo, de `porteria-v1` a `porteria-v2`). Así los dispositivos descargan la versión nueva y avisan: «Hay una versión nueva. Recarga la página».
 
 ## Privacidad y límites
 
