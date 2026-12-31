@@ -1,0 +1,757 @@
+:root {
+ --radio-tarjeta: 16px;
+ --radio-pieza: 12px
+}
+
+.formulario {
+ width: min(32rem, calc(100% - 1rem));
+ max-height: calc(100% - 1rem);
+ padding: var(--relleno);
+ border: 0;
+ border-radius: var(--bordes-radio);
+ color: var(--tinta);
+ background: var(--superficie)
+} .formulario::backdrop {
+ background: var(--velo-modal)
+} .formulario form {
+ display: flex;
+ flex-direction: column;
+ gap: var(--relleno)
+} .formulario .campo {
+ display: flex;
+ flex-direction: column;
+ gap: 2px
+} .formulario .campo > span {
+ font-size: var(--texto-mini)
+} .formulario textarea {
+ resize: vertical
+} .formulario-error {
+ color: var(--fuera-texto)
+}
+
+.formulario fieldset {
+ min-width: 0;
+ padding: 0;
+ border: 0
+} .formulario legend {
+ padding: 0;
+ font-size: var(--texto-mini)
+} .lista-campo {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ margin: 0 0 6px;
+ padding: 0;
+ list-style: none
+} .fila-lista {
+ display: flex;
+ gap: 6px
+} .fila-lista input {
+ flex: 1 1 0;
+ min-width: 0
+} .fila-lista input:first-child {
+ flex: 2 1 0
+}
+
+input.buscar,
+input.buscar::placeholder { /* igual que en boton.css */
+ font-size: var(--texto-peque);
+ font-weight: bold;
+ 
+ @media (min-width: 599px) {
+  font-size: 1.1rem
+ }
+}
+
+/* ===== Formulario (ventana) ===== */
+.formulario {
+ --f-acento: var(--verde);
+ box-sizing: border-box;
+ width: min(36rem, 100%);
+ max-width: 100%;
+ max-height: 92dvh;
+ margin: auto auto 0;
+ padding: 0;
+ overflow: hidden;
+ color: var(--tinta);
+ border: 0;
+ border-radius: 22px 22px 0 0;
+ background: var(--gris-50);
+ box-shadow: var(--sombra-modal-sube);
+ animation: form-sube 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)
+} .formulario::backdrop {
+ background: var(--velo-dialogo);
+ backdrop-filter: blur(3px);
+ animation: form-fondo 0.25s ease
+}
+body:has(dialog[open]) { overflow: hidden }
+
+.formulario form {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 1rem 0.75rem;
+ max-height: 92dvh;
+ padding: 0 1.1rem;
+ overflow-y: auto;
+ overscroll-behavior: contain
+} .formulario form > * { grid-column: 1 / -1 }
+.formulario form > .campo-mitad { grid-column: auto }
+
+/* cabecera fija con título y cierre */
+.formulario-cabeza {
+ position: sticky;
+ top: 0;
+ z-index: 3;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 0.75rem;
+ margin: 0 -1.1rem;
+ padding: 1.35rem 1.1rem 0.75rem;
+ border-bottom: 1px solid var(--gris-200);
+ background: var(--gris-50)
+} .formulario-cabeza::before {
+ content: "";
+ position: absolute;
+ top: 0.5rem;
+ left: 50%;
+ width: 2.25rem;
+ height: 4px;
+ border-radius: 4px;
+ background: var(--gris-300);
+ transform: translateX(-50%)
+} .formulario-cabeza h2 {
+ margin: 0;
+ font-size: 1.3rem;
+ line-height: 1.2
+}
+.formulario-x {
+ display: grid;
+ place-items: center;
+ flex: 0 0 auto;
+ width: 2.4rem;
+ height: 2.4rem;
+ padding: 0;
+ font-size: 1.1rem;
+ color: var(--tinta-suave);
+ cursor: pointer;
+ border: 0;
+ border-radius: 50%;
+ background: var(--gris-200);
+ transition: background-color 0.15s, color 0.15s
+} .formulario-x:hover,
+.formulario-x:focus-visible {
+ color: var(--sobreNegro);
+ background: var(--marron);
+ outline: 0
+}
+
+/* campos */
+.formulario .campo,
+.formulario fieldset.campo {
+ display: flex;
+ flex-direction: column;
+ gap: 0.35rem;
+ min-width: 0;
+ margin: 0;
+ padding: 0;
+ border: 0
+}
+.formulario .campo > span,
+.formulario legend {
+ padding: 0;
+ font-size: 0.8rem;
+ font-weight: 700;
+ letter-spacing: 0.02em;
+ color: var(--tinta-suave);
+ transition: color 0.15s
+} .formulario .campo:focus-within > span,
+.formulario fieldset.campo:focus-within > legend { color: var(--f-acento) }
+
+.formulario :is(input, select, textarea).boton {
+ box-sizing: border-box;
+ width: 100%;
+ height: auto;
+ min-height: 2.9rem;
+ padding: 0.65rem 0.85rem;
+ font: inherit;
+ font-size: 1rem;
+ font-weight: 500;
+ line-height: 1.3;
+ text-align: left;
+ color: var(--tinta);
+ border: 1.5px solid var(--gris-300);
+ border-radius: 12px;
+ background-color: var(--campo-fondo);
+ box-shadow: none;
+ transition: border-color 0.15s, box-shadow 0.15s;
+ appearance: none
+} .formulario :is(input, select, textarea).boton::placeholder { color: var(--gris-400); font-weight: 400 }
+.formulario :is(input, select, textarea).boton:hover { border-color: var(--gris-400) }
+.formulario :is(input, select, textarea):focus-visible { outline: 0 !important }
+.formulario :is(input, select, textarea).boton:focus {
+ border-color: var(--f-acento);
+ outline: 0;
+ box-shadow: 0 0 0 4px color-mix(in srgb, var(--f-acento) var(--op-foco), transparent)
+} .formulario :is(input, select, textarea).boton:user-invalid {
+ border-color: var(--marron);
+ box-shadow: 0 0 0 4px var(--error-halo)
+}
+.formulario select.boton {
+ padding-right: 2.5rem;
+ background-image: var(--flecha-imagen);
+ background-repeat: no-repeat;
+ background-size: .4rem .4rem;
+ background-position: calc(100% - 1.3rem) 50%, calc(100% - .9rem) 50%
+}
+.formulario textarea.boton {
+ min-height: 5.5rem;
+ resize: vertical
+}
+
+.formulario-error {
+ margin: 0;
+ padding: 0.65rem 0.85rem;
+ font-size: 0.9rem;
+ font-weight: 600;
+ color: var(--marron);
+ border-radius: 12px;
+ background: var(--error-fondo)
+}
+
+/* pie fijo con las acciones */
+.formulario form > .grupo-boton {
+ position: sticky;
+ width: auto;
+ bottom: 0;
+ z-index: 3;
+ gap: 0.6rem;
+ margin: 0 -1.1rem;
+ padding: 0.75rem 1.1rem calc(0.75rem + env(safe-area-inset-bottom));
+ border-top: 1px solid var(--gris-200);
+ background: var(--gris-50)
+} .formulario .grupo-boton .boton {
+ height: auto;
+ min-height: 2.9rem;
+ font-weight: 700;
+ border-radius: 12px
+} .formulario .grupo-boton .boton-verde { flex: 2 1 0 }
+.formulario .grupo-boton .boton-blanco {
+ flex: 1 1 0;
+ color: var(--tinta-suave);
+ border: 1.5px solid var(--gris-300);
+ background: var(--campo-fondo)
+}
+
+/* pantallas medianas y grandes: ventana centrada */
+@media (min-width: 600px) {
+ .formulario {
+  margin: auto;
+  border-radius: 22px;
+  box-shadow: var(--sombra-modal);
+  animation: form-zoom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)
+ }
+ .formulario-cabeza::before { display: none }
+ .formulario-cabeza { padding-top: 1.1rem }
+ .formulario form > .grupo-boton { padding-bottom: 0.75rem }
+}
+
+/* lista de filas (personal habitual) */
+.formulario .lista-campo {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ margin: 0;
+ padding: 0;
+ list-style: none
+}
+.formulario .fila-lista {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: start;
+ gap: 0.5rem;
+ padding: 0.5rem;
+ border: 1px solid var(--gris-200);
+ border-radius: 14px;
+ background: var(--gris-100);
+ animation: fila-entra 0.2s ease
+} .formulario .fila-lista .boton-rojo {
+ display: grid;
+ place-items: center;
+ width: 2.9rem;
+ height: 2.9rem;
+ padding: 0;
+ color: var(--marron);
+ border: 0;
+ border-radius: 12px;
+ background: var(--error-fondo)
+} .formulario .fila-lista .boton-rojo:hover,
+.formulario .fila-lista .boton-rojo:focus-visible {
+ color: var(--sobreNegro);
+ background: var(--marron);
+ box-shadow: none
+}
+.formulario [data-agregar] {
+ width: 100%;
+ height: auto;
+ min-height: 2.75rem;
+ font-weight: 600;
+ color: var(--f-acento);
+ border: 1.5px dashed var(--gris-300);
+ border-radius: 12px;
+ background: transparent;
+ box-shadow: none
+} .formulario [data-agregar]:hover,
+.formulario [data-agregar]:focus-visible {
+ border-color: var(--f-acento);
+ background: color-mix(in srgb, var(--f-acento) var(--op-relleno-suave), transparent);
+ box-shadow: none
+}
+
+/* pantallas muy angostas: la cédula baja a su propia línea */
+@media (max-width: 359px) {
+ .formulario .fila-lista .fila-campos { grid-template-columns: minmax(0, 1fr) }
+}
+
+/* animaciones de entrada */
+@keyframes form-sube { from { opacity: 0; transform: translateY(40px) } }
+@keyframes form-zoom { from { opacity: 0; transform: scale(0.96) } }
+@keyframes form-fondo { from { opacity: 0 } }
+@keyframes fila-entra { from { opacity: 0; transform: translateY(-4px) } }
+@media (prefers-reduced-motion: reduce) {
+ .formulario,
+ .formulario::backdrop,
+ .formulario .fila-lista { animation: none }
+}
+
+/* ===== Ficha de visita (tarjeta de tercerizado en Buscar) ===== */
+.ficha-form {
+ gap: 0.75rem
+}
+.ficha-form > strong {
+ margin-top: 0.25rem;
+ font-size: 0.8rem;
+ font-weight: 700;
+ letter-spacing: 0.03em;
+ text-transform: uppercase;
+ color: var(--tinta-suave)
+}
+.ficha-form .grupo-boton { gap: 0.5rem }
+.ficha-form .grupo-boton select.campo { flex: 1.4 1 0 }
+.ficha-form .grupo-boton input.campo { flex: 1 1 0 }
+
+.ficha-form :is(input, select, textarea).campo {
+ box-sizing: border-box;
+ width: 100%;
+ min-width: 0;
+ min-height: 2.75rem;
+ padding: 0.6rem 0.8rem;
+ font: inherit;
+ font-size: 1rem;
+ font-weight: 500;
+ color: var(--tinta);
+ border: 1.5px solid var(--gris-300);
+ border-radius: 12px;
+ background-color: var(--campo-fondo);
+ transition: border-color 0.15s, box-shadow 0.15s;
+ appearance: none
+} .ficha-form :is(input, select, textarea).campo::placeholder { color: var(--gris-400); font-weight: 400 }
+.ficha-form :is(input, select, textarea).campo:hover { border-color: var(--gris-400) }
+.ficha-form :is(input, select, textarea):focus-visible { outline: 0 !important }
+.ficha-form :is(input, select, textarea).campo:focus {
+ border-color: var(--c-acento);
+ box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-acento) var(--op-foco-medio), transparent)
+} .ficha-form :is(input, select, textarea).campo:disabled {
+ color: var(--gris-500);
+ background-color: var(--gris-100)
+}
+.ficha-form select.campo {
+ padding-right: 2.25rem;
+ background-image: var(--flecha-imagen);
+ background-repeat: no-repeat;
+ background-size: .4rem .4rem;
+ background-position: calc(100% - 1.2rem) 50%, calc(100% - .8rem) 50%
+}
+.ficha-form textarea.campo {
+ min-height: 4.5rem;
+ resize: vertical
+}
+
+/* personal que ingresa */
+.ficha-form ul.trabajadores {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ margin: 0;
+ padding: 0;
+ list-style: none
+}
+.ficha-form li.trabajador {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+ gap: 0.5rem;
+ padding: 0.5rem;
+ border-radius: 14px;
+ background: var(--vidrio-fuerte);
+ box-shadow: var(--borde-sutil);
+ animation: fila-entra 0.2s ease
+} .ficha-form li.trabajador input:nth-child(1) {
+ grid-column: 1 / 3
+} .ficha-form li.trabajador .boton-rojo {
+ grid-column: 3;
+ grid-row: 1 / 3;
+ align-self: stretch;
+ display: grid;
+ place-items: center;
+ width: 2.75rem;
+ height: auto;
+ min-height: 2.75rem;
+ padding: 0;
+ color: var(--marron);
+ border: 0;
+ border-radius: 12px;
+ background: var(--error-fondo)
+} .ficha-form li.trabajador .boton-rojo:hover,
+.ficha-form li.trabajador .boton-rojo:focus-visible {
+ color: var(--sobreNegro);
+ background: var(--marron);
+ box-shadow: none
+}
+.ficha-form [data-accion="trabajadorMas"] {
+ width: 100%;
+ height: auto;
+ min-height: 2.5rem;
+ font-weight: 600;
+ color: var(--c-acento);
+ border: 1.5px dashed color-mix(in srgb, var(--c-acento) var(--op-linea), transparent);
+ border-radius: 12px;
+ background: transparent;
+ box-shadow: none
+} .ficha-form [data-accion="trabajadorMas"]:hover,
+.ficha-form [data-accion="trabajadorMas"]:focus-visible {
+ border-color: var(--c-acento);
+ background: color-mix(in srgb, var(--c-acento) var(--op-relleno), transparent);
+ box-shadow: none
+}
+
+/* botón principal */
+.ficha-form [data-accion="visitaEntrada"] {
+ height: auto;
+ min-height: 3rem;
+ margin-top: 0.25rem;
+ font-weight: 700;
+ border-radius: 12px;
+ box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--verde) var(--op-sombra-acento), var(--negro))
+}
+
+/* campos dentro de cada fila: dos columnas, y «fila-ancho» ocupa todo el ancho */
+.formulario .fila-campos {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 0.5rem
+} .formulario .fila-campos .fila-ancho { grid-column: 1 / -1 }
+
+/* interruptor (sí / no) */
+.formulario .campo.interruptor {
+ flex-direction: row;
+ align-items: center;
+ gap: 0.75rem;
+ cursor: pointer
+} .formulario .interruptor input {
+ position: absolute;
+ opacity: 0;
+ pointer-events: none
+} .formulario .interruptor-pista {
+ position: relative;
+ flex: 0 0 auto;
+ width: 2.9rem;
+ height: 1.65rem;
+ border-radius: 999px;
+ background: var(--gris-300);
+ transition: background-color 0.2s
+} .formulario .interruptor-pista::after {
+ content: "";
+ position: absolute;
+ top: 0.2rem;
+ left: 0.2rem;
+ width: 1.25rem;
+ height: 1.25rem;
+ border-radius: 50%;
+ background: var(--perilla);
+ box-shadow: var(--sombra-perilla);
+ transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)
+} .formulario .interruptor input:checked + .interruptor-pista { background: var(--f-acento) }
+.formulario .interruptor input:checked + .interruptor-pista::after { transform: translateX(1.25rem) }
+.formulario .interruptor input:focus-visible + .interruptor-pista { box-shadow: 0 0 0 4px color-mix(in srgb, var(--f-acento) var(--op-foco-fuerte), transparent) }
+.formulario .campo.interruptor > span:last-child {
+ font-size: 1rem;
+ font-weight: 600;
+ color: var(--tinta)
+}
+/* rótulo encima de cada campo de una fila */
+.formulario .fila-campos > label {
+ display: flex;
+ flex-direction: column;
+ gap: 0.2rem;
+ min-width: 0
+} .formulario .fila-campos > label > span {
+ font-size: 0.72rem;
+ font-weight: 600;
+ color: var(--tinta-suave);
+ transition: color 0.15s
+} .formulario .fila-campos > label:focus-within > span { color: var(--f-acento) }
+.formulario .fila-lista > .boton-rojo { margin-top: 1.05rem }
+
+/* ===== Casillas en forma de botones (días, personal…) ===== */
+.formulario .chips-atajos,
+.formulario .chips {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.4rem
+} .formulario .chip { position: relative }
+.formulario .chip input {
+ position: absolute;
+ opacity: 0;
+ pointer-events: none
+} .formulario .chip > span {
+ display: grid;
+ place-items: center;
+ min-width: 2.6rem;
+ height: 2.6rem;
+ padding: 0 0.8rem;
+ font-weight: 700;
+ color: var(--tinta-suave);
+ cursor: pointer;
+ border: 1.5px solid var(--gris-300);
+ border-radius: 999px;
+ background: var(--campo-fondo);
+ transition: background-color 0.15s, color 0.15s, border-color 0.15s
+} .formulario .chip:hover > span { border-color: var(--gris-400) }
+.formulario .chip input:checked + span {
+ color: var(--sobreNegro);
+ border-color: var(--f-acento);
+ background: var(--f-acento)
+} .formulario .chip input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--f-acento) var(--op-foco-fuerte), transparent) }
+.formulario .chips-atajos .boton {
+ height: auto;
+ min-height: 2.1rem;
+ padding: 0 0.8rem;
+ font-size: 0.8rem;
+ font-weight: 600;
+ color: var(--f-acento);
+ border: 1.5px dashed color-mix(in srgb, var(--f-acento) var(--op-linea), transparent);
+ border-radius: 999px;
+ background: transparent;
+ box-shadow: none
+} .formulario .chips-atajos .boton:hover,
+.formulario .chips-atajos .boton:focus-visible {
+ border-color: var(--f-acento);
+ background: color-mix(in srgb, var(--f-acento) var(--op-relleno), transparent);
+ box-shadow: none
+}
+
+/* ===== Editor de texto enriquecido (js/editor.js) ===== */
+.editor-barra {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.35rem;
+ padding: 0.35rem;
+ border: 1.5px solid var(--gris-300);
+ border-bottom: 0;
+ border-radius: 12px 12px 0 0;
+ background: var(--gris-100)
+}
+.editor-grupo {
+ display: flex;
+ gap: 0.2rem;
+ padding-right: 0.35rem;
+ border-right: 1px solid var(--gris-300)
+} .editor-grupo:last-child { padding-right: 0; border-right: 0 }
+.editor-boton {
+ min-width: 2.2rem;
+ height: 2.2rem;
+ padding: 0 0.5rem;
+ font: inherit;
+ font-size: 0.85rem;
+ font-weight: 700;
+ color: var(--tinta);
+ border: 1px solid var(--gris-300);
+ border-radius: 8px;
+ background: var(--campo-fondo);
+ cursor: pointer
+} .editor-boton:hover { border-color: var(--gris-400) }
+.editor-boton:active { background: var(--gris-200) }
+.editor-menu {
+ display: flex;
+ flex-direction: column;
+ gap: 0.3rem;
+ padding: 0.5rem;
+ border: 1.5px solid var(--gris-300);
+ border-radius: 12px;
+ background: var(--campo-fondo)
+} .editor-menu[hidden] { display: none }
+.editor-menu p { margin: 0 }
+.editor-menu-titulo { font-size: 0.8rem; font-weight: 700; color: var(--tinta-suave) }
+.editor-opcion {
+ padding: 0.5rem 0.7rem;
+ font: inherit;
+ text-align: left;
+ color: var(--tinta);
+ border: 1px solid var(--gris-200);
+ border-radius: 8px;
+ background: var(--gris-50);
+ cursor: pointer
+} .editor-opcion:hover { border-color: var(--f-acento) }
+.editor-area {
+ box-sizing: border-box;
+ min-height: 7rem;
+ max-height: 40dvh;
+ overflow: auto;
+ padding: 0.65rem 0.85rem;
+ font-size: 1rem;
+ line-height: 1.4;
+ color: var(--tinta);
+ border: 1.5px solid var(--gris-300);
+ border-radius: 0 0 12px 12px;
+ background: var(--campo-fondo);
+ outline: 0
+} .editor-area:focus {
+ border-color: var(--f-acento);
+ box-shadow: 0 0 0 4px color-mix(in srgb, var(--f-acento) var(--op-foco), transparent)
+}
+.editor-area.vacio::before {
+ content: attr(data-placeholder);
+ float: left;
+ height: 0;
+ color: var(--gris-400);
+ pointer-events: none
+}
+
+/* Texto con formato: en el editor y en las tarjetas */
+.texto-rico { overflow-wrap: break-word }
+.texto-rico p { margin: 0 0 0.4rem }
+.texto-rico > :last-child { margin-bottom: 0 }
+.texto-rico :is(ol, ul) { margin: 0 0 0.4rem; padding-left: 1.4rem }
+.texto-rico ol { list-style: decimal }
+.texto-rico ol[type="a"] { list-style: lower-alpha }
+.texto-rico ul { list-style: disc }
+.texto-rico table { width: 100%; margin: 0.3rem 0; border-collapse: collapse; font-size: 0.9em }
+.texto-rico :is(th, td) { min-width: 2rem; padding: 0.3rem 0.45rem; text-align: left; vertical-align: top; border: 1px solid var(--gris-300) }
+.texto-rico th { background: var(--gris-100) }
+.enlace-reglamento { font-weight: 700; color: var(--personal); text-decoration: underline; cursor: pointer }
+
+/* Tarjeta de reglamento al llegar desde un enlace */
+.resaltado > .tarjeta-cuerpo { animation: destello 1.2s ease 3}
+@keyframes destello {
+ 50% { box-shadow: 0 0 0 10px var(--destello) }
+}
+
+/* En las filas de una lista, la barra de herramientas aparece solo al escribir en esa fila */
+.fila-lista .editor:not(:focus-within) .editor-barra { display: none }
+.fila-lista .editor:not(:focus-within) .editor-area { min-height: 3.5rem; border-radius: 12px }
+
+/* Campos en una fila, pegados (grupo-boton grupo-boton-horizontal): esquina plana solo donde se tocan.
+   Las primeras reglas anulan el estilo de «pie de botones» que tiene .grupo-boton dentro del formulario */
+.formulario form > .campo-grupo {
+ position: static;
+ align-items: flex-end;
+ width: 100%;
+ margin: 0;
+ padding: 0;
+ gap: 0;
+ border-top: 0;
+ background: none
+}
+.formulario .campo-grupo > .campo { flex: 1 1 0 }
+.formulario .campo-grupo > .campo > .boton {
+ flex: none;
+ font-weight: 500;
+ color: var(--tinta);
+ border: 1.5px solid var(--gris-300);
+ border-radius: 12px;
+ background: var(--campo-fondo)
+}
+.formulario .campo-grupo > .campo:not([hidden]) ~ .campo:not([hidden]) > .boton { margin-left: -1.5px; border-top-left-radius: 0; border-bottom-left-radius: 0 }
+.formulario .campo-grupo > .campo:has(~ .campo:not([hidden])) > .boton { border-top-right-radius: 0; border-bottom-right-radius: 0 }
+.formulario .campo-grupo .boton:focus { position: relative; z-index: 1; border-color: var(--f-acento) }
+
+/* Desplegable con buscador (js/selector.js) */
+.formulario .selector-boton {
+ position: relative;
+ box-sizing: border-box;
+ display: block;
+ width: 100%;
+ min-height: 2.9rem;
+ padding: 0.65rem 1.8rem 0.65rem 0.85rem;
+ overflow: hidden;
+ font: inherit;
+ font-size: 1rem;
+ font-weight: 500;
+ text-align: left;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ color: var(--tinta);
+ border: 1.5px solid var(--gris-300);
+ border-radius: 12px;
+ background: var(--campo-fondo)
+} .formulario .selector-boton::after { content: "\25BE"; position: absolute; top: 50%; right: 0.7rem; transform: translateY(-50%); opacity: var(--op-flecha) }
+.selector-panel {
+ position: absolute;
+ inset: 0;
+ z-index: 10;
+ box-sizing: border-box;
+ display: flex;
+ flex-direction: column;
+ gap: 0.6rem;
+ padding: 1rem 1.1rem;
+ background: var(--campo-fondo);
+ border-radius: inherit
+} .selector-panel[hidden] { display: none }
+.selector-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem }
+.selector-titulo { font-size: 1.1rem; color: var(--tinta) }
+.selector-buscar { width: 100%; box-sizing: border-box; min-height: 2.9rem; font: inherit; font-size: 1rem }
+.selector-lista { display: flex; flex: 1; flex-direction: column; gap: 0.3rem; overflow-y: auto; overscroll-behavior: contain }
+.selector-seccion { display: flex; flex-direction: column; gap: 0.3rem }
+.selector-grupo { margin: 0.4rem 0 0; font-size: 0.8rem; font-weight: 700; color: var(--tinta-suave) }
+.selector-opcion {
+ display: block;
+ width: 100%;
+ padding: 0.65rem 0.8rem;
+ font: inherit;
+ text-align: left;
+ color: var(--tinta);
+ border: 1px solid var(--gris-200);
+ border-radius: 10px;
+ background: var(--gris-50);
+ cursor: pointer
+} .selector-opcion.activa { font-weight: 700; border-color: var(--f-acento); background: color-mix(in srgb, var(--f-acento) var(--op-relleno-sel), var(--campo-fondo)) }
+.selector-seccion[hidden], .selector-opcion[hidden], .editor-opcion[hidden] { display: none }
+.editor-buscar { width: 100%; box-sizing: border-box; font: inherit }
+
+/* personal ya guardado en la empresa: se marca quién ingresa */
+.ficha-form ul.personal-guardado {
+ display: flex;
+ flex-direction: column;
+ gap: 0.4rem;
+ margin: 0;
+ padding: 0;
+ list-style: none
+} .ficha-form li.trabajador-fijo {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 0.4rem 0.5rem;
+ border-radius: 12px;
+ background: var(--vidrio-fuerte);
+ box-shadow: var(--borde-sutil)
+} .personal-opcion {
+ display: flex;
+ flex: 1 1 auto;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 0.2rem 0.6rem;
+ min-width: 0;
+ cursor: pointer
+} .personal-opcion input { width: 1.2rem; height: 1.2rem; accent-color: var(--verde) }
+.personal-opcion .nombre { font-weight: 700 }
+.ficha-form li.trabajador-fijo .boton { flex: 0 0 auto }

@@ -1,0 +1,311 @@
+:root {
+ --transicionBoton: 0.1s ease
+}
+
+.grupo-boton,
+.grupo-boton-horizontal,
+.subGrupo-boton {
+	display: flex;
+	align-items: center;
+	position: relative;
+	width: 100%
+}
+
+.subGrupo-boton {
+ flex-direction: column;
+ gap: var(--relleno);
+ 
+ @media (max-width: 599px) {
+  flex-direction: row;
+  gap: 0
+ }
+}
+
+.tab-archivo .head .derecha > .grupo-boton {
+ gap: var(--relleno)
+}
+
+/* Botón con icono y texto: el icono es la clase bi-… del botón y el texto va en <span class="txt">.
+   En celular (menos de 475px) el texto se oculta en la cabecera y en el pie; ponle aria-label al botón. */
+.boton:has(> .txt) {
+ gap: .4rem
+}
+
+.botonera .boton {
+ flex: 1 1 0;
+ max-width: 11rem;
+ min-width: var(--dimension)
+}
+
+@media (max-width: 474px) {
+ .navegacion .boton,
+ .botonera .boton {
+  flex-direction: column;
+  gap: 0;
+  font-size: var(--texto-peque)
+ }
+}
+
+.head input[type="date"].boton {
+ appearance: auto;
+ -webkit-appearance: auto;
+ flex: 1 1 9.5rem;
+ max-height: 26px;
+ color: var(--sobreBlanco);
+ cursor: pointer
+}
+
+.head input[type="date"].vacia::-webkit-datetime-edit {
+ display: none
+}
+
+.head input[type="date"].vacia::before {
+ content: attr(data-texto);
+ flex: 1;
+ color: var(--fecha-vacia);
+ font-weight: 600
+}
+
+.head select.boton {
+ padding-right: 1.6rem;
+ background-image: var(--flecha-imagen);
+ background-repeat: no-repeat;
+ background-size: .4rem .4rem;
+ background-position: calc(100% - .95rem) 50%, calc(100% - .55rem) 50%
+}
+
+.head .grupo-boton {
+ flex-shrink: 0;
+ width: 100%;
+ 
+ @media (min-width: 600px) {
+  flex-direction: column;
+  width: 12rem;
+  gap: var(--relleno)
+ }
+}
+
+.tab-archivo .head .grupo-boton {
+ @media (max-width: 599px) {
+  flex: 1 auto;
+  flex-direction: column
+ }
+}
+
+/* Personales y Tercerizados: «Nuevo» y el orden van en una sola fila en celular, como en Residentes */
+.tab-archivo .head .grupo-boton:is(.grupo-boton-personales, .grupo-boton-tercerizados) {
+ @media (max-width: 599px) {
+  flex-direction: row;
+  gap: var(--relleno)
+ }
+}
+
+.tab-archivo .head .grupo-boton:is(.grupo-boton-personales, .grupo-boton-tercerizados) > select {
+ @media (max-width: 599px) {
+  flex: 1 1 auto
+ }
+}
+
+.tab-archivo .head .grupo-boton label.boton,
+.tab-archivo .head .grupo-boton select[data-orden] {
+ @media (max-width: 599px) {
+  flex: 1 1 auto
+ }
+}
+
+.tab-archivo .head .grupo-boton select[data-orden] .texto span {
+ @media (max-width: 599px) {
+  display: none
+ }
+}
+
+/* ===== Filtros del .head en celular: nada se sale de la pantalla ===== */
+/* El checkbox no se ve: el botón se marca (color) cuando el filtro está activo */
+.head label.boton:has(> input[type="checkbox"]) {
+ position: relative;
+ gap: 0;
+ padding-inline: 0.7rem;
+ cursor: pointer;
+ user-select: none
+}
+.head label.boton > input[type="checkbox"] {
+ position: absolute;
+ width: 0;
+ height: 0;
+ margin: 0;
+ opacity: 0;
+ pointer-events: none
+}
+.head label.boton:has(> input:checked) { color: var(--sobreNegro); background: var(--verde) }
+.head label.boton:has(> input:focus-visible) { outline: 2px solid var(--verde); outline-offset: 2px }
+
+.footer .grupo-boton .boton {
+ font-size: var(--texto-peque);
+ 
+ @media (min-width: 599px) {
+  font-size: 1.1rem
+ }
+}
+
+.tarjeta-trasera .grupo-boton {
+ flex-shrink: 0;
+}
+
+.grupo-boton-vertical {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ justify-content: center
+} .grupo-boton-vertical > .boton {
+ width: 100%
+}
+
+.grupo-boton-horizontal >.boton,
+.grupo-boton-vertical > .boton,
+.head .grupo-boton > .boton,
+.head .subGrupo-boton > .boton {
+ flex: 1 1 auto;
+ position: relative;
+ white-space: nowrap
+}
+
+.grupo-boton > .boton:hover,
+.grupo-boton > .boton:focus,
+.grupo-boton > .boton.activo,
+.grupo-boton-vertical > .boton:hover,
+.grupo-boton-vertical > .boton:focus,
+.grupo-boton-vertical > .boton.activo {
+ z-index: 1
+}
+
+.grupo-boton-horizontal .boton:not(:last-child) {
+ border-top-right-radius: 0;
+ border-bottom-right-radius: 0
+} .grupo-boton-horizontal .boton:not(:first-child) {
+ border-top-left-radius: 0;
+ border-bottom-left-radius: 0
+} 
+
+.subGrupo-boton .boton:not(:last-child) {
+ @media (max-width: 599px) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0
+ }
+} .subGrupo-boton .boton:not(:first-child) {
+ @media (max-width: 599px) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0
+ }
+}
+
+.tab-archivo .head .grupo-boton select[data-orden] {
+ @media (max-width: 599px) {
+  flex: 1 1 auto
+ }
+}
+
+.head .grupo-boton .boton:not(:last-child):not(.head .derecha > .grupo-boton > label.boton) {
+ @media (max-width: 599px) {
+  border-top-right-radius: 0;
+ 	border-bottom-right-radius: 0
+ }
+} .head .grupo-boton .boton:not(:first-child):not(select[data-orden]) {
+ @media (max-width: 599px) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0
+ }
+}
+
+.grupo-boton-vertical > .boton:not(:last-child) {
+ border-bottom-right-radius: 0;
+	border-bottom-left-radius: 0
+} .grupo-boton-vertical > .boton:not(:first-child) {
+ border-top-left-radius: 0;
+	border-top-right-radius: 0
+}
+
+button, .boton {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: 400;
+ line-height: 1.5;
+ text-align: center;
+ text-decoration: none;
+ vertical-align: middle;
+ cursor: pointer;
+ -webkit-user-select: none;
+ -moz-user-select: none;
+ user-select: none;
+ border: 1px solid transparent;
+ padding: .375rem .75rem;
+ font-size: 1rem;
+ border-radius: .25rem;
+ background-color: transparent;
+ transition: var(--transicionBoton)
+}
+
+.tarjetas > .boton {
+ width: 100%;
+ margin: 0 0 var(--relleno)
+}
+
+.botonera .boton,
+.navegacion .boton {
+ margin: 0 auto
+}
+
+.grupo-boton input.boton,
+.head .grupo-boton .boton {
+ width: 100%
+} .grupo-boton input.boton,
+.grupo-boton select.boton {
+ appearance: none;
+ outline: 0px;
+ outline-offset: 0px
+}
+
+.tono-boton[aria-pressed="true"] {
+ box-shadow: 0 0 0 .2rem var(--verde)
+}
+
+.boton-chico,
+.boton-texto-chico {
+ --dimension: 26px;
+ min-height: var(--dimension);
+ padding: .25rem .45rem;
+	font-size: var(--texto-mini);
+	border: 1px solid transparent;
+	border-radius: .2rem
+} .boton-chico.boton-radio {
+ width: var(--dimension)
+}
+
+.boton-mediano,
+.boton-texto-mediano {
+ --dimension: 36px;
+ min-height: var(--dimension);
+ padding: .35rem .75rem;
+ font-size: 1rem;
+ border: 2px solid transparent;
+ border-radius: .25rem
+} .boton-mediano.boton-radio {
+ width: var(--dimension);
+ padding: .75rem;
+ border-radius: 50%
+} .footer .grupo-boton .boton {
+ height: 100%
+}
+
+.boton-mini,
+.boton-texto-mini {
+ --dimension: 15px;
+ margin: 0 .13rem;
+ min-height: var(--dimension);
+ padding: .10rem .23rem;
+	font-size: var(--texto-mini);
+	border: 1px solid transparent;
+	border-radius: .1rem
+} .boton-chico.boton-radio {
+ width: var(--dimension)
+}

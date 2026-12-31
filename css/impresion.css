@@ -1,0 +1,125 @@
+/* Vista previa de la hoja */
+#vistaImpresion {
+ position: fixed;
+ inset: 0;
+ z-index: 300;
+ overflow: auto;
+ padding: var(--relleno);
+ background: var(--velo-vista)
+}
+
+#vistaImpresion .vista-barra {
+ position: sticky;
+ top: 0;
+ z-index: 1;
+ margin-bottom: var(--relleno)
+}
+
+.hoja {
+ margin: 0 auto;
+ padding: 12px;
+ color: var(--hoja-tinta);
+ background: var(--hoja-fondo);
+ font: 14px/1.4 sans-serif;
+ box-shadow: var(--sombra-hoja)
+}
+
+#vistaImpresion[data-formato="ticket"] .hoja { width: 80mm }
+#vistaImpresion[data-formato="a4"] .hoja {
+ width: 100%;
+ max-width: 210mm;
+ min-height: 70vh;
+ padding: 24px
+}
+
+.hoja h2 {
+ margin: 0 0 8px;
+ font-size: 1.2em;
+ text-align: center
+}
+
+.hoja-datos {
+ display: grid;
+ grid-template-columns: auto 1fr;
+ gap: 4px 10px;
+ margin: 0
+} .hoja-datos dt { font-weight: 700 }
+.hoja-datos dd {
+ margin: 0;
+ text-align: right;
+ overflow-wrap: anywhere
+}
+
+.hoja-pie {
+ margin: 12px 0 0;
+ padding-top: 6px;
+ border-top: 1px dashed var(--hoja-linea);
+ font-size: .8em;
+ text-align: center
+}
+
+/* Hoja del día: una tabla sin bordes, una fila por movimiento */
+.hoja-subtitulo {
+ margin: 0 0 8px;
+ text-align: center;
+ color: var(--hoja-suave)
+}
+
+.hoja-tabla {
+ width: 100%;
+ border-collapse: collapse
+} .hoja-tabla th {
+ padding: 2px 6px 6px;
+ font-size: .75em;
+ text-align: left;
+ text-transform: uppercase;
+ color: var(--hoja-suave)
+} .hoja-tabla td {
+ padding: 5px 6px;
+ vertical-align: top;
+ overflow-wrap: anywhere
+} .hoja-tabla thead { display: table-header-group } /* en la hoja siguiente se repiten los títulos */
+.hoja-tabla tr { break-inside: avoid }
+.h-hora { font-weight: 700; white-space: nowrap }
+.h-quien { font-weight: 700 }
+.h-detalle { color: var(--hoja-suave) }
+
+.hoja-resumen {
+ margin: 10px 0 0;
+ font-weight: 700;
+ text-align: center
+}
+
+/* Ticket: cada movimiento va apilado, como una tarjeta */
+#vistaImpresion[data-formato="ticket"] .hoja-tabla thead { display: none }
+#vistaImpresion[data-formato="ticket"] .hoja-tabla,
+#vistaImpresion[data-formato="ticket"] .hoja-tabla tbody,
+#vistaImpresion[data-formato="ticket"] .hoja-tabla tr,
+#vistaImpresion[data-formato="ticket"] .hoja-tabla td { display: block }
+#vistaImpresion[data-formato="ticket"] .hoja-tabla tr { padding: 6px 0 }
+#vistaImpresion[data-formato="ticket"] .hoja-tabla td { padding: 0 }
+#vistaImpresion[data-formato="ticket"] .hoja-tabla td:empty { display: none }
+
+/* Al imprimir sale solo la hoja */
+@media print {
+ html, body {
+  height: auto;
+  overflow: visible;
+  background: var(--hoja-fondo)
+ }
+ body > *:not(#vistaImpresion) { display: none !important }
+ #vistaImpresion {
+  position: static;
+  padding: 0;
+  overflow: visible;
+  background: none
+ }
+ #vistaImpresion .vista-barra { display: none }
+ #vistaImpresion .hoja {
+  width: auto !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  box-shadow: none
+ }
+}

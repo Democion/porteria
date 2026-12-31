@@ -1,0 +1,592 @@
+/* ============================================================================
+   TEMA DE PORTERÍA — el único archivo con colores, transparencias, opacidades y sombras.
+   Los demás .css solo usan var(--nombre): para cambiar cualquier color, sombra u opacidad
+   se edita su variable aquí, y toda la app lo toma.
+
+   Secciones:  1. Paleta base · 2. Temas elegibles · 3. Colores de la app
+               4. Sombras · 5. Opacidades · 6. Reglas de color por componente
+
+   Tema nuevo (3 pasos):
+     a) agrega --tema-NOMBRE-fondo, -cabecera y -barra en la sección 2 (primer bloque :root)
+     b) copia un bloque :root[data-tema="..."] (el de «turquesa» sirve de modelo para un tema claro,
+        el de «dracula» para uno oscuro) y cambia NOMBRE y los colores
+     c) agrega [«nombre», «Texto»] a la lista TEMAS de js/tema.js
+
+   Cada tema también define los colores de tarjeta que cambian con él:
+   --tarjeta-nombre (nombre de la persona y marca del vehículo), --tarjeta-etiqueta y --tarjeta-boton.
+   El fondo de la tarjeta de vehículo siempre es el color de su auto, en todos los temas.
+   ============================================================================ */
+
+/* ---------- 1. PALETA BASE ---------- */
+:root {
+ color-scheme: light;
+
+ --gris-50: #f9fafb;
+ --gris-100: #f3f4f6;
+ --gris-200: #e5e7eb;
+ --gris-300: #d1d5db;
+ --gris-400: #9ca3af;
+ --gris-500: #6b7280;
+ --gris-600: #4b5563;
+ --gris-700: #374151;
+ --gris-800: #1f2937;
+ --gris-900: #111827;
+ --gris: #ccc;
+
+ --blanco: #fff;
+ --negro: #000;
+ --blanco-transparente: rgba(255 255 255 / 0.5);
+ --blanco-ultransparente: rgba(255 255 255 / 0.1);
+ --panel: rgba(255 255 255 / 0.88);
+ --vidrio-borde: rgba(255 255 255 / 0.55);
+ --vidrio-fuerte: rgba(255 255 255 / 0.7);
+
+ --tinta: #1f2937;
+ --tinta-suave: #4b5563;
+ --tinta-patente: #112233;
+ --tinta-oscura: #111;          /* texto sobre un vehículo claro */
+ --tinta-clara: #fff;           /* texto sobre un vehículo oscuro */
+ --sobreBlanco: #000;           /* texto sobre botones blancos */
+ --sobreNegro: #fff;            /* texto sobre botones de color */
+ --foco: #ffa500;               /* contorno al navegar con teclado */
+ --destello: lime;              /* destello al llegar a un reglamento desde un enlace */
+
+ --flecha-color: var(--gris-600);   /* flecha de los desplegables */
+ --flecha-imagen: linear-gradient(45deg, transparent 50%, var(--flecha-color) 50%), linear-gradient(135deg, var(--flecha-color) 50%, transparent 50%);
+}
+
+
+/* ---------- 2. TEMAS ELEGIBLES (fondo de la app, cabecera y barra inferior) ---------- */
+:root {
+ --tema-azul-fondo: rgb(17 34 51);
+ --tema-azul-cabecera: #1f2937;
+ --tema-azul-barra: rgba(0 0 0 / 0.5);
+
+ --tema-verde-fondo: #0f2a1f;
+ --tema-verde-cabecera: #1a3d2d;
+ --tema-verde-barra: rgba(0 0 0 / 0.45);
+
+ --tema-turquesa-fondo: #0b2b30;
+ --tema-turquesa-cabecera: #144650;
+ --tema-turquesa-barra: rgba(0 0 0 / 0.45);
+
+ --tema-vino-fondo: #2b121a;
+ --tema-vino-cabecera: #47212e;
+ --tema-vino-barra: rgba(0 0 0 / 0.5);
+
+ --tema-morado-fondo: #1d1531;
+ --tema-morado-cabecera: #30255a;
+ --tema-morado-barra: rgba(0 0 0 / 0.5);
+
+ --tema-grafito-fondo: #171717;
+ --tema-grafito-cabecera: #2c2c2c;
+ --tema-grafito-barra: rgba(0 0 0 / 0.55);
+
+ --tema-dracula-fondo: #14151c;
+ --tema-dracula-cabecera: #1e1f2b;
+ --tema-dracula-barra: rgba(0 0 0 / 0.6);
+
+ /* tema por defecto: azul */
+ --fondo: var(--tema-azul-fondo);
+ --cabecera: var(--tema-azul-cabecera);
+ --barra-fondo: var(--tema-azul-barra);
+ --guia-texto: var(--gris);
+
+ /* colores de tarjeta del tema por defecto (azul) */
+ --tarjeta-nombre: #1e3a8a;
+ --tarjeta-etiqueta: #1d4ed8;
+ --tarjeta-boton: #1d4ed8;
+}
+
+/* Cada tema: chrome (fondo, cabecera, barra) y colores de tarjeta (nombre, etiqueta, botón del pie) */
+:root[data-tema="azul"] {
+ --fondo: var(--tema-azul-fondo); --cabecera: var(--tema-azul-cabecera); --barra-fondo: var(--tema-azul-barra);
+ --tarjeta-nombre: #1e3a8a; --tarjeta-etiqueta: #1d4ed8; --tarjeta-boton: #1d4ed8
+}
+:root[data-tema="verde"] {
+ --fondo: var(--tema-verde-fondo); --cabecera: var(--tema-verde-cabecera); --barra-fondo: var(--tema-verde-barra);
+ --tarjeta-nombre: #14532d; --tarjeta-etiqueta: #166534; --tarjeta-boton: #15803d
+}
+:root[data-tema="turquesa"] {
+ --fondo: var(--tema-turquesa-fondo); --cabecera: var(--tema-turquesa-cabecera); --barra-fondo: var(--tema-turquesa-barra);
+ --tarjeta-nombre: #134e4a; --tarjeta-etiqueta: #0f766e; --tarjeta-boton: #0f766e
+}
+:root[data-tema="vino"] {
+ --fondo: var(--tema-vino-fondo); --cabecera: var(--tema-vino-cabecera); --barra-fondo: var(--tema-vino-barra);
+ --tarjeta-nombre: #881337; --tarjeta-etiqueta: #9f1239; --tarjeta-boton: #be123c
+}
+:root[data-tema="morado"] {
+ --fondo: var(--tema-morado-fondo); --cabecera: var(--tema-morado-cabecera); --barra-fondo: var(--tema-morado-barra);
+ --tarjeta-nombre: #4c1d95; --tarjeta-etiqueta: #6d28d9; --tarjeta-boton: #6d28d9
+}
+:root[data-tema="grafito"] {
+ --fondo: var(--tema-grafito-fondo); --cabecera: var(--tema-grafito-cabecera); --barra-fondo: var(--tema-grafito-barra);
+ --tarjeta-nombre: #111827; --tarjeta-etiqueta: #374151; --tarjeta-boton: #374151
+}
+
+/* Drácula: modo noche, más oscuro que el Dracula original. Cambia también las superficies
+   (paneles, campos, botones blancos) y pasa las tarjetas a versión oscura, sin tocar el color del vehículo */
+:root[data-tema="dracula"] {
+ color-scheme: dark;
+ --fondo: var(--tema-dracula-fondo); --cabecera: var(--tema-dracula-cabecera); --barra-fondo: var(--tema-dracula-barra);
+ --guia-texto: #bfc3d9;
+
+ /* superficies */
+ --panel: rgba(30 31 41 / 0.94);
+ --campo-fondo: #282a36;
+ --tinta: #f8f8f2;
+ --tinta-suave: #bfc3d9;
+ --gris-50: #1b1c26; --gris-100: #20212c; --gris-200: #282a36; --gris-300: #44475a; --gris-400: #6272a4;
+ --gris-500: #8e94b8; --gris-600: #a9b0d0; --gris-700: #c9cee6; --gris-800: #e3e6f3; --gris-900: #f8f8f2;
+ --vidrio-borde: rgba(255 255 255 / 0.12);
+ --vidrio-fuerte: rgba(40 42 54 / 0.8);
+ --lista-plana-fondo: rgba(255 255 255 / 0.06);
+ --borde-sutil: inset 0 0 0 1px rgba(255 255 255 / 0.08);
+ --flecha-color: #bfc3d9;
+ --fecha-vacia: #bd93f9;
+ --superficie: #1e1f29;
+ --boton-activo-texto: #50fa7b;
+ --boton-blanco-fondo: #343746;
+ --boton-blanco-texto: #f8f8f2;
+
+ /* tarjetas */
+ --tinta-tarjeta: #f8f8f2;
+ --tinta-tarjeta-suave: #bfc3d9;
+ --bloque: rgba(20 21 28 / 0.55);
+ --bloque-vehiculo: rgba(20 21 28 / 0.86);
+ --velo-tarjeta-1: transparent;
+ --velo-tarjeta-2: transparent;
+ --tarjeta-nombre: #bd93f9;
+ --tarjeta-etiqueta: #ff79c6;
+ --tarjeta-boton: #8be9fd;
+
+ /* categorías y estados en versión oscura */
+ --residente-fondo: #1c3326; --residente-borde: #2f6b49;
+ --personal-fondo: #1d2b46; --personal: #6c97d9; --personal-borde: #3d5f99;
+ --tercerizado-fondo: #3b2d17; --tercerizado-borde: #8a6425;
+ --evento-fondo: #2c2144; --evento-borde: #6a4aa6;
+ --casa-fondo: #16402b; --casa-borde: #2f9a63; --casa-texto: #7ee8a8;
+ --fuera-fondo: #4a2026; --fuera-borde: #b04f52; --fuera-texto: #ff9c98;
+ --muro-0-acento: #6c97d9; --muro-0-fondo: #1d2b46; --muro-0-borde: #3d5f99;
+ --muro-1-acento: #6fd49c; --muro-1-fondo: #16402b; --muro-1-borde: #2f9a63;
+ --muro-2-acento: #f0b062; --muro-2-fondo: #3b2d17; --muro-2-borde: #8a6425;
+ --muro-3-acento: #b58cf0; --muro-3-fondo: #2c2144; --muro-3-borde: #6a4aa6;
+ --muro-4-acento: #f07aa8; --muro-4-fondo: #43202f; --muro-4-borde: #a84a73;
+ --muro-5-acento: #5fd0dc; --muro-5-fondo: #12353a; --muro-5-borde: #2a8591;
+}
+
+
+/* ---------- 3. COLORES DE LA APP ---------- */
+:root {
+ /* categorías (fondo, borde, texto) */
+ --residente-fondo: #dcefe4;
+ --residente-borde: #7fb899;
+
+ --personal: #2f5fa3;
+ --personal-fondo: #dce8f7;
+ --personal-borde: #86a9d6;
+
+ --tercerizado-fondo: #fbe9cf;
+ --tercerizado-borde: #e0b26a;
+  --evento-fondo: #ece4f8;      /* visitas y eventos */
+ --evento-borde: #b79ee0;
+
+ /* alerta de tareas (cabecera naranja) */
+ --alerta-fondo: #ffa94d;
+ --alerta-claro: #ffe0b8;
+ --alerta-borde: #e8890c;
+ --alerta-texto: #3b2300;
+
+ /* estado de persona o registro */
+ --casa-fondo: #bfe3c8;
+ --casa-borde: #4f9a6a;
+ --casa-texto: #14532d;
+ --fuera-fondo: #f3c4be;
+ --fuera-borde: #c0645a;
+ --fuera-texto: rgb(164 41 35);
+
+ /* botones */
+ --verde: #2f6f4f;
+ --verde-transparente: rgba(47 111 79 / 0.35);
+ --azul-metal: rgb(70 130 180);
+ --azul-metal-transparente: rgba(70 130 180 / 0.5);
+ --marron: #a33a3a;
+ --marron-transparente: rgba(163 58 58 / 0.35);
+ --wa: #0f7a40;
+ --wa-transparente: rgba(15 122 64 / 0.4);
+ --naranja: #ffa500;
+
+ /* errores en formularios */
+ --error-fondo: rgba(163 58 58 / 0.1);
+ --error-halo: rgba(163 58 58 / 0.12);
+
+ /* formularios y ventanas */
+ --campo-fondo: #fff;
+ --perilla: #fff;
+ --fecha-vacia: #1f3a66;           /* texto «Hoy · fecha» del selector de fecha */
+ --velo-modal: rgba(0 0 0 / 0.6);
+ --velo-dialogo: rgba(8 16 24 / 0.55);
+ --velo-vista: rgba(0 0 0 / 0.8);  /* fondo de la vista previa de impresión */
+ --lista-plana-fondo: rgba(0 0 0 / 0.06);
+ --bloque-vehiculo: rgba(255 255 255 / 0.8);   /* bloques de la tarjeta de vehículo */
+
+ /* superficies y tarjetas (el tema Drácula los cambia) */
+ --superficie: #fff;               /* ventanas, avisos y tarjetas de tarea */
+ --boton-blanco-fondo: #fff;
+ --boton-blanco-texto: #000;
+ --boton-activo-texto: #2f6f4f;     /* botón de la sección actual */
+ --tinta-tarjeta: #1f2937;           /* texto sobre la tarjeta */
+ --tinta-tarjeta-suave: #4b5563;
+ --bloque: rgba(255 255 255 / 0.5);  /* bloques dentro de la tarjeta (título, tablas) */
+ --velo-tarjeta-1: rgba(255 255 255 / 0.1);   /* degradado sobre el color de la tarjeta */
+ --velo-tarjeta-2: rgba(255 255 255 / 0.5);
+ --velo-vehiculo-1: rgba(255 255 255 / 0.1);  /* en vehículos no cambia con el tema */
+ --velo-vehiculo-2: rgba(255 255 255 / 0.5);
+
+ /* hoja de impresión */
+ --hoja-tinta: #111;
+ --hoja-fondo: #fff;
+ --hoja-linea: #999;
+ --hoja-suave: #555;    /* texto secundario de la hoja */
+
+ /* tarjetas */
+ --borde-vehiculo: rgba(0 0 0 / 0.3);   /* borde de la tarjeta con el color del vehículo */
+ --curso-borde: violet;            /* bloque «en turno / trabajando» */
+ --muro-0-acento: #2f5fa3; --muro-0-fondo: #e8f0fb; --muro-0-borde: #bcd0ee;
+ --muro-1-acento: #2f6f4f; --muro-1-fondo: #e6f4ec; --muro-1-borde: #b6dcc6;
+ --muro-2-acento: #b9741a; --muro-2-fondo: #fdf0dc; --muro-2-borde: #f0d3a0;
+ --muro-3-acento: #6a3fa0; --muro-3-fondo: #f0e8fa; --muro-3-borde: #d3c0ec;
+ --muro-4-acento: #b23a6b; --muro-4-fondo: #fbe6ef; --muro-4-borde: #efbcd2;
+ --muro-5-acento: #1b7f8c; --muro-5-fondo: #def3f5; --muro-5-borde: #aedbe0;
+
+ /* patente y bandera */
+ --patente-fondo: #fff;
+ --patente-nacional: red;
+ --patente-mercosur-franja: blue;
+ --patente-mercosur-texto: #fff;
+ --bandera-blanco: white;
+ --bandera-rojo: red;
+ --bandera-azul: blue;
+ --bandera-borde: #123;
+ --bandera-borde-claro: #fff;
+}
+
+
+/* ---------- 4. SOMBRAS ---------- */
+:root {
+ --sombra-alerta: 0 6px 20px rgba(0 0 0 / 0.5);
+ --sombra-cabecera-alerta: 0 2px 0 var(--alerta-borde), 0 4px 10px rgba(0 0 0 / 0.3);
+ --sombra-modal: 0 24px 60px -12px rgba(0 0 0 / 0.55);
+ --sombra-modal-sube: 0 -12px 40px rgba(0 0 0 / 0.35);
+ --sombra-perilla: 0 1px 3px rgba(0 0 0 / 0.3);
+ --sombra-hoja: 0 2px 12px rgba(0 0 0 / 0.5);
+ --borde-sutil: inset 0 0 0 1px rgba(0 0 0 / 0.07);
+}
+
+
+/* ---------- 5. OPACIDADES (las de color-mix son porcentajes) ---------- */
+:root {
+ --op-guia: 0.7;              /* texto de ayuda de Buscar */
+ --op-dia-fuera: 0.4;         /* días de otro mes en el calendario */
+ --op-texto-suave: 0.75;      /* texto secundario sobre el color del vehículo */
+ --op-desactivado: 0.5;       /* botón deshabilitado */
+ --op-flecha: 0.6;            /* flecha del selector de búsqueda */
+ --op-foco: 18%;              /* anillo de foco de los campos */
+ --op-foco-medio: 20%;
+ --op-foco-fuerte: 25%;
+ --op-relleno-suave: 8%;      /* fondo de botones «agregar» */
+ --op-relleno: 10%;
+ --op-relleno-sel: 12%;       /* opción elegida en la búsqueda */
+ --op-linea: 45%;             /* borde punteado */
+ --op-oscuro: 70%;            /* degradado del logo */
+ --op-sombra-acento: 80%;     /* sombra con el color de la tarjeta */
+}
+
+
+/* ---------- 6. REGLAS DE COLOR POR COMPONENTE ---------- */
+body { background-color: var(--fondo) }
+
+/* color por categoría: residente por defecto */
+.tarjeta,
+.tarjeta-residente {
+ --c-fondo: var(--residente-fondo);
+ --c-borde: var(--residente-borde);
+}
+.tarjeta-personal {
+ --c-fondo: var(--personal-fondo);
+ --c-borde: var(--personal);
+}
+.tarjeta-tercerizado {
+ --c-fondo: var(--tercerizado-fondo);
+ --c-borde: var(--tercerizado-borde);
+}
+
+.tarjeta-evento {
+ --c-fondo: var(--evento-fondo);
+ --c-borde: var(--evento-borde);
+}
+
+/* Color Blanco */
+.logo,
+.logo-empresa {
+ color: var(--blanco)
+}
+
+.guia {
+ color: var(--guia-texto)
+}
+
+.eslogan {
+ color: var(--tinta-tarjeta-suave)
+}
+
+.tarjeta-cuerpo,
+.tarjeta-trasera {
+ color: var(--tinta-tarjeta);
+ background-color: var(--c-fondo);
+ border: 1px solid var(--c-borde)
+} .tarjeta-trasera {
+ color: var(--c-tinta, var(--tinta-tarjeta))      /* en vehículos: claro u oscuro según el color */
+} .tarjeta-trasera .tarjeta-cuerpo {
+ color: inherit;
+ background-color: transparent
+} .tarjeta-trasera .eslogan {
+ color: inherit;
+ opacity: var(--op-texto-suave)
+}
+
+/* tarjetas de registro: color por estado */
+.tarjeta-registro.casa {
+ background-color: var(--casa-fondo);
+ border-color: var(--casa-borde)
+} .tarjeta-registro.fuera .tarjeta-cuerpo {
+ background-color: var(--fuera-fondo);
+ border-color: var(--fuera-borde)
+}
+
+.tarjeta-archivo > .tarjeta-caja > .tarjeta-cuerpo,
+.tarjeta-resultado > .tarjeta-caja > .tarjeta-cuerpo {
+ background-image: linear-gradient(180deg, var(--velo-tarjeta-1), var(--velo-tarjeta-2) 55%)
+}
+
+/* Vehículo: el degradado blanco no cambia con el tema (el contraste del texto se calcula con él) */
+.tarjeta-vehiculo > .tarjeta-caja > .tarjeta-cuerpo {
+ color: var(--c-tinta-frente, var(--tinta-tarjeta));
+ background-image: linear-gradient(180deg, var(--velo-vehiculo-1), var(--velo-vehiculo-2) 55%)
+}
+
+/* Tarjetas de vehículo: los bloques son más opacos para que se lean con cualquier color */
+.tarjeta-vehiculo .tarjeta-titular,
+.tarjeta-vehiculo .tabla-info,
+.tarjeta-vehiculo .tabla-info td {
+ background-color: var(--bloque-vehiculo)
+}
+
+/* Personas sin estado (Archivos) sobre el color del vehículo: llevan su propio bloque para leerse */
+.tarjeta-vehiculo ul.lista > li:not(.casa):not(.fuera) {
+ background-color: var(--bloque-vehiculo);
+ border-radius: var(--bordes-radio)
+}
+
+/* Botón de borde dentro de las tarjetas (lista de personas): toma el color de texto de la tarjeta */
+.tarjeta .boton-borde-blanco {
+ color: var(--c-tinta-frente, var(--tinta));
+ border-color: currentColor
+} .tarjeta .boton-borde-blanco:hover,
+.tarjeta .boton-borde-blanco:focus,
+.tarjeta .boton-borde-blanco.activo {
+ border-color: currentColor;
+ box-shadow: 0 0 0 .20rem color-mix(in srgb, currentColor var(--op-foco-fuerte), transparent)
+}
+
+header {
+ background-color: var(--cabecera)
+}
+
+.head,
+.historial {
+ color: var(--tinta);
+ background-color: var(--panel)
+}
+
+.ficha-cabeza,
+.tarjeta-titular,
+.tarjeta-resultado .grupo-familia,
+.tabla-info,
+.tabla-info td {
+ color: var(--tinta-tarjeta);
+ background-color: var(--bloque)
+}
+
+.tabla-info th, 
+.tabla-info td {
+ border-color: var(--gris-400)
+}
+
+/* personas dentro o fuera */
+ul.lista li.casa {
+ color: var(--casa-texto);
+ border-color: var(--casa-borde);
+ background-color: var(--casa-fondo)
+} ul.lista li.fuera {
+ color: var(--fuera-texto);
+ border-color: var(--fuera-borde);
+ background-color: var(--fuera-fondo)
+}
+ul.lista li.casa .tiempo {
+ color: var(--casa-texto);
+ background-color: var(--bloque)
+} ul.lista li.fuera .tiempo {
+ color: var(--fuera-texto);
+ background-color: var(--bloque)
+}
+ul.lista li.casa .nombre:before,
+ul.lista li.casa .nombre span:before {
+ color: var(--casa-texto)
+} ul.lista li.fuera .nombre:before,
+ul.lista li.fuera .nombre span:before {
+ color: var(--fuera-texto)
+}
+
+/* La patente es una placa física: siempre fondo blanco y letras oscuras */
+.patente.nacional,
+.patente.mercosur {
+ color: var(--tinta-patente)
+}
+
+/* Nombre de la persona y marca del vehículo (los de lista con estado conservan el color del estado) */
+.tarjeta .nombre {
+ color: var(--tarjeta-nombre)
+} ul.lista li.casa .nombre,
+ul.lista li.fuera .nombre,
+.tarjeta-trasera .nombre {
+ color: inherit
+}
+
+/* Botón «Más info» del pie de la tarjeta */
+.boton-info {
+ color: var(--tarjeta-boton);
+ border-color: var(--tarjeta-boton)
+}
+
+.etiqueta {
+ color: var(--tarjeta-etiqueta);
+ background-color: var(--bloque);
+ backdrop-filter: blur(3px)
+}
+
+.botonera {
+ background-color: var(--barra-fondo);
+ backdrop-filter: blur(5px)
+}
+
+.boton-wa {
+ color: var(--sobreNegro);
+ background-color: var(--wa)
+} .boton-borde-wa {
+ color: var(--wa);
+ border-color: var(--wa)
+} .boton-wa:hover,
+.boton-wa:focus,
+.boton-wa.activo,
+.boton-borde-wa:hover,
+.boton-borde-wa:focus,
+.boton-borde-wa.activo,
+.boton-wa:has(input:checked),
+.boton-borde-wa:has(input:checked) {
+ border-color: var(--wa);
+ box-shadow: 0 0 0 .20rem var(--wa-transparente)
+}
+
+.boton-blanco,
+input[type="date"].boton {
+ color: var(--boton-blanco-texto);
+ background-color: var(--boton-blanco-fondo)
+} .boton-borde-blanco {
+ color: var(--blanco);
+ border-color: var(--blanco)
+} .boton-blanco:hover,
+.boton-blanco:focus,
+.boton-blanco.activo,
+.boton-blanco[disabled],
+input[type="date"].boton:hover,
+input[type="date"].boton:focus,
+input[type="date"].boton.activo,
+.boton-borde-blanco:hover,
+.boton-borde-blanco:focus,
+.boton-borde-blanco.activo,
+.boton-blanco:has(input:checked),
+.boton-borde-blanco:has(input:checked) {
+ border-color: var(--blanco);
+ box-shadow: 0 0 0 .20rem var(--blanco-transparente)
+} .boton-blanco[disabled] {
+ font-weight: bold;
+ color: var(--boton-activo-texto);
+ opacity: var(--op-desactivado)
+}
+
+.boton-verde {
+ color: var(--sobreNegro);
+ background-color: var(--verde)
+} .boton-borde-verde {
+ color: var(--blanco);
+ border-color: var(--verde)
+} .boton-verde:hover,
+.boton-verde:focus,
+.boton-verde.activo,
+.boton-borde-verde:hover,
+.boton-borde-verde:focus,
+.boton-borde-verde.activo,
+.boton-verde:has(input:checked),
+.boton-borde-verde:has(input:checked) {
+ border-color: var(--verde);
+ box-shadow: 0 0 0 .20rem var(--verde-transparente)
+}
+
+.boton-azul {
+ color: var(--sobreNegro);
+ background-color: var(--azul-metal)
+} .boton-borde-azul {
+ color: var(--azul-metal);
+ border-color: var(--azul-metal)
+} .boton-azul:hover,
+.boton-azul:focus,
+.boton-azul.activo,
+.boton-borde-azul:hover,
+.boton-borde-azul:focus,
+.boton-borde-azul.activo,
+.boton-azul:has(input:checked),
+.boton-borde-azul:has(input:checked) {
+ border-color: var(--azul-metal);
+ box-shadow: 0 0 0 .20rem var(--azul-metal-transparente)
+}
+
+.boton-rojo {
+ color: var(--sobreNegro);
+ background-color: var(--marron)
+} .boton-borde-rojo {
+ color: var(--marron);
+ border-color: var(--marron)
+} .boton-rojo:hover,
+.boton-rojo:focus,
+.boton-rojo.activo,
+.boton-borde-rojo:hover,
+.boton-borde-rojo:focus,
+.boton-borde-rojo.activo,
+.boton-rojo:has(input:checked),
+.boton-borde-rojo:has(input:checked) {
+ border-color: var(--marron);
+ box-shadow: 0 0 0 .20rem var(--marron-transparente)
+}
+
+/* Reglamentos: la tarjeta usa el panel como fondo (debe ir después de .tarjeta) */
+.tarjeta-info { --c-fondo: var(--panel) }
+
+/* Muro de tarjetas: 6 colores que se repiten en orden */
+.muro-0 { --c-acento: var(--muro-0-acento); --c-fondo: var(--muro-0-fondo); --c-borde: var(--muro-0-borde) }
+.muro-1 { --c-acento: var(--muro-1-acento); --c-fondo: var(--muro-1-fondo); --c-borde: var(--muro-1-borde) }
+.muro-2 { --c-acento: var(--muro-2-acento); --c-fondo: var(--muro-2-fondo); --c-borde: var(--muro-2-borde) }
+.muro-3 { --c-acento: var(--muro-3-acento); --c-fondo: var(--muro-3-fondo); --c-borde: var(--muro-3-borde) }
+.muro-4 { --c-acento: var(--muro-4-acento); --c-fondo: var(--muro-4-fondo); --c-borde: var(--muro-4-borde) }
+.muro-5 { --c-acento: var(--muro-5-acento); --c-fondo: var(--muro-5-fondo); --c-borde: var(--muro-5-borde) }
+
