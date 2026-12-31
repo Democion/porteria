@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+ <meta name="theme-color" content="#1f2937">
+ <script>try { document.documentElement.dataset.tema = localStorage.getItem('porteria:tema') || 'azul'; } catch (e) {}</script>
+ <title>Portería de Legacy</title>
+ <link rel="manifest" href="manifest.json">
+ <link rel="icon" type="image/png" href="iconos/icono-192.png">
+ <link rel="apple-touch-icon" href="iconos/icono-apple-180.png">
+ <link rel="stylesheet" href="css/boton.css">
+ <link rel="stylesheet" href="css/estilos.css">
+ <link rel="stylesheet" href="css/tarjeta.css">
+ <link rel="stylesheet" href="css/tema.css">
+ <link rel="stylesheet" href="css/formulario.css">
+ <link rel="stylesheet" href="css/iconos.css">
+ <link rel="stylesheet" href="css/impresion.css">
+</head>
+<body>
+
+ <header>
+  <h1 class="logo">
+   <strong>Legacy</strong>
+   <span>Porteria</span>
+  </h1>
+  <div class="navegacion" id="navegacion">
+   <button class="boton boton-chico boton-blanco bi-search" data-accion="busqueda" aria-label="Buscar"><span class="txt">Buscar</span></button>
+   <button class="boton boton-chico boton-blanco bi-journal-text" data-accion="registro" aria-label="Registros"><span class="txt">Registros</span></button>
+   <button class="boton boton-chico boton-blanco bi-folder2" data-accion="archivo" aria-label="Archivos"><span class="txt">Archivos</span></button>
+   <button class="boton boton-chico boton-blanco bi-info-lg" data-accion="info" aria-label="Información">Info</button>
+  </div>
+  <!-- Alerta de tareas: aparece al llegar la hora y sigue hasta marcarla o posponerla -->
+  <div id="alertaTarea" class="alerta-tarea" role="alert" hidden></div>
+ </header>
+
+ <main>
+
+  <!-- ===================== BUSCAR ===================== -->
+  <section class="pagina" id="busqueda">
+   <div class="caja">
+    <div class="tarjetas" id="resultados"></div>
+    <div class="guia">
+     <h3 class="titulo">Búsqueda en Legacy</h3>
+     <ul class="guia-lista">
+      <li>Escribe abajo en <b>Buscar...</b> o toca el botón <b class="bi-search bi-mr5">Buscar</b> de arriba, estando en otra sección.</li>
+      <li>A la izquierda del cuadro de búsqueda, selecciona la categoría de búsqueda. Si está seleccionado "Nombre", solo puedes buscar los nombres de personas.</li>
+      <li>A la derecha del cuadro de búsqueda selecciona una búsqueda con un solo toque. Si eliges "Con niños", aparecerá todo lo relacionado con niños, sin escribir la búsqueda.</li>
+      <li>Para buscar un departamento, escribe solamente el número de departamento, estando en modo normal o especialmente <b>Departamento</b>.</li>
+      <li>Para buscar un vehículo, simplemente escribe la patente: en letras "<b>abc</b>" o número "<b>123</b>".</li>
+     </ul>
+    </div>
+   </div>
+   <div class="footer footer-primero">
+    <div class="grupo-boton grupo-boton-horizontal">
+     <select class="boton boton-mediano boton-blanco" id="buscarCampo">
+      <option value="todos">Todos</option>
+      <option value="departamento">Departamento</option>
+      <option value="nombre">Nombre</option>
+      <option value="apellido">Apellido</option>
+      <option value="patente">Patente</option>
+      <option value="marca">Marca</option>
+     </select>
+     <input type="search" class="boton boton-mediano boton-blanco buscar" id="buscar" name="consulta-porteria" placeholder="Buscar todos..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+     <select class="boton boton-mediano boton-blanco" id="buscarFiltro">
+      <option value="normal">Normal</option>
+      <option value="solitario">Solitarios</option>
+      <option value="niños">Con niños</option>
+      <option value="mascota">Con mascotas</option>
+      <option value="vehiculo">Con vehículo</option>
+      <option value="sinVehiculo">Sin vehículo</option>
+      <option value="fuera">Fuera de Legacy</option>
+     </select>
+    </div>
+   </div>
+  </section>
+
+  <!-- ===================== REGISTROS ===================== -->
+  <section class="pagina" id="registro">
+   <div class="caja">
+    
+    <div class="tab tab-registro activo" id="registroResidentes">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Registro de Residentes</h3>
+       <strong class="titulillo">Movimientos de los Residentes (últimos 3 días)</strong>
+      </div>
+      <div class="grupo-boton">
+       <input type="date" class="boton boton-chico boton-blanco" data-rango-fecha="registroResidentes" aria-label="Buscar por fecha">
+       <select class="boton boton-chico boton-blanco" data-rango="registroResidentes">
+        <option value="">Ver lista: todos</option>
+        <option value="hoy">Los de hoy</option>
+        <option value="ayer">Los de ayer</option>
+        <option value="semanaAhora">Ésta semana</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="registroResidentes"></div>
+    </div>
+    
+    <div class="tab tab-registro" id="registroPersonales">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Registro de Personales</h3>
+       <strong class="titulillo">Turnos de los Personales de Legacy</strong>
+      </div>
+      <div class="grupo-boton">
+       <input type="date" class="boton boton-chico boton-blanco" data-rango-fecha="registroPersonales" aria-label="Buscar por fecha">
+       <select class="boton boton-chico boton-blanco" data-rango="registroPersonales">
+        <option value="">Ver lista: todos</option>
+        <option value="hoy">Los de hoy</option>
+        <option value="ayer">Los de ayer</option>
+        <option value="semanaAhora">Ésta semana</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="registroPersonales"></div>
+    </div>
+
+    <div class="tab tab-registro" id="registroTercerizados">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Registro Tercerizados</h3>
+       <strong class="titulillo">Personales y/o empresas Tercerizados en Legacy</strong>
+      </div>
+      <div class="grupo-boton">
+       <input type="date" class="boton boton-chico boton-blanco" data-rango-fecha="registroTercerizados" aria-label="Buscar por fecha">
+       <select class="boton boton-chico boton-blanco" data-rango="registroTercerizados">
+        <option value="">Ver lista: todos</option>
+        <option value="hoy">Los de hoy</option>
+        <option value="ayer">Los de ayer</option>
+        <option value="semanaAhora">Ésta semana</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="registroTercerizados"></div>
+    </div>
+    
+    <div class="tab tab-registro" id="registroVisitas">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Visitas y eventos</h3>
+       <strong class="titulillo">Visitas a los departamentos y eventos de los residentes</strong>
+      </div>
+      <div class="grupo-boton">
+       <button class="boton boton-chico boton-blanco bi-plus bi-mr5" data-accion="eventoNuevo">Nueva</button>
+       <input type="date" class="boton boton-chico boton-blanco" data-rango-fecha="registroVisitas" aria-label="Buscar por fecha">
+       <select class="boton boton-chico boton-blanco" data-rango="registroVisitas">
+        <option value="">Ver lista: todos</option>
+        <option value="hoy">Los de hoy</option>
+        <option value="ayer">Los de ayer</option>
+        <option value="semanaAhora">Ésta semana</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="registroVisitas"></div>
+    </div>
+
+   </div>
+   <div class="footer">
+    <div class="botonera" id="botoneraRegistro">
+     <button class="boton boton-chico boton-blanco bi-person" data-accion="registroResidentes" aria-label="Residentes" disabled><span class="txt">Residentes</span></button>
+     <button class="boton boton-chico boton-blanco bi-person-badge" data-accion="registroPersonales" aria-label="Personales"><span class="txt">Personales</span></button>
+     <button class="boton boton-chico boton-blanco bi-building" data-accion="registroTercerizados" aria-label="Tercerizados"><span class="txt">Tercerizados</span></button>
+     <button class="boton boton-chico boton-blanco bi-people" data-accion="registroVisitas" aria-label="Visitas"><span class="txt">Visitas</span></button>
+    </div>
+   </div>
+  </section>
+
+  <!-- ===================== ARCHIVOS ===================== -->
+  <section class="pagina" id="archivo">
+   <div class="caja">
+
+    <div class="tab tab-archivo activo" id="archivoResidentes">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Archivos de Residentes</h3>
+       <strong class="titulillo">Todos los archivos de los Residentes</strong>
+      </div>
+      
+      <div class="derecha">
+       <button class="boton boton-chico boton-blanco bi-plus bi-mr5" data-accion="nuevoResidente">Nuevo</button>
+       <div class="grupo-boton grupo-boton-residentes">
+        
+        <div class="subGrupo-boton">
+         <label class="boton boton-chico boton-blanco"><input type="checkbox" data-edificio="Legacy 1">Legacy 1</label>
+         <label class="boton boton-chico boton-blanco"><input type="checkbox" data-edificio="Legacy 2">Legacy 2</label>
+        </div>
+        
+        <select class="boton boton-chico boton-blanco" data-orden="archivoResidentes">
+         <option value="" class="texto">Ver lista por:</option>
+         <option value="abcNombre">ABC de nombres</option>
+         <option value="abcApellido">ABC de apellidos</option>
+         <option value="numeroPiso">Número de piso</option>
+         <option value="numeroDepartamento">Número departamentos</option>
+         <option value="abcMarca">ABC de marcas</option>
+        </select>
+       </div>
+      </div>
+      
+     </div>
+     <div class="tarjetas" data-lista="archivoResidentes"></div>
+    </div>
+
+    <div class="tab tab-archivo" id="archivoPersonales">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Archivos de Personales</h3>
+       <strong class="titulillo">Todos los archivos de Personales de Legacy</strong>
+     </div>
+      <div class="grupo-boton grupo-boton-personales">
+       <button class="boton boton-chico boton-blanco bi-plus bi-mr5" data-accion="nuevoPersonal">Nuevo</button>
+       <select class="boton boton-chico boton-blanco" data-orden="archivoPersonales">
+        <option value="">Ver lista por:</option>
+        <option value="abcNombre">ABC de nombres</option>
+        <option value="abcApellido">ABC de apellidos</option>
+        <option value="antiguedad">Antigüedad</option>
+        <option value="portero">Porteros</option>
+        <option value="limpieza">Limpieza</option>
+        <option value="mantenimiento">Mantenimientos</option>
+        <option value="agente">Agente inmobiliario</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="archivoPersonales"></div>
+    </div>
+
+    <div class="tab tab-archivo" id="archivoTercerizados">
+     <div class="head">
+      <div class="izquierda">
+       <h3 class="titulo">Archivos de Tercerizados</h3>
+       <strong class="titulillo">Todos los archivos de Tercerizados en Legacy</strong>
+      </div>
+      <div class="grupo-boton grupo-boton-tercerizados">
+       <button class="boton boton-chico boton-blanco bi-plus bi-mr5" data-accion="nuevoTercerizado">Nuevo</button>
+       <select class="boton boton-chico boton-blanco" data-orden="archivoTercerizados">
+        <option value="">Ver lista por:</option>
+        <option value="abcNombre">ABC de nombres</option>
+        <option value="abcApellido">ABC de apellidos</option>
+        <option value="particular">Particular</option>
+        <option value="empleada">Empleada</option>
+        <option value="empresa">Empresa</option>
+       </select>
+      </div>
+     </div>
+     <div class="tarjetas" data-lista="archivoTercerizados"></div>
+    </div>
+
+   </div>
+   <div class="footer">
+    <div class="botonera" id="botoneraArchivo">
+     <button class="boton boton-chico boton-blanco bi-person" data-accion="archivoResidentes" aria-label="Residentes" disabled><span class="txt">Residentes</span></button>
+     <button class="boton boton-chico boton-blanco bi-person-badge" data-accion="archivoPersonales" aria-label="Personales"><span class="txt">Personales</span></button>
+     <button class="boton boton-chico boton-blanco bi-building" data-accion="archivoTercerizados" aria-label="Tercerizados"><span class="txt">Tercerizados</span></button>
+    </div>
+   </div>
+  </section>
+
+  <!-- ===================== INFORMACIÓN ===================== -->
+  <section class="pagina" id="info">
+   <div class="caja">
+
+    <div class="head">
+     <div class="izquierda">
+      <h3 class="titulo">Tareas, reglamentos y respaldo</h3>
+      <strong>Alertas de tareas, reglamentos y copia de los datos</strong>
+     </div>
+     <div class="derecha">
+      <h3 class="titulo"></h3>
+     </div>
+    </div>
+    
+    <div class="tab tab-info" id="reglamentos"></div>
+    
+    <div class="tab tab-info activo" id="tareas">
+     <h1>Calendario y alerta de tareas</h1>
+    </div>
+    
+    <div class="tab tab-info" id="respaldo">
+     <div class="panel-grilla">
+      
+      <div class="panel">
+       <h3 class="titulo bi-printer bi-mr5">Imprimir registros</h3>
+       <p class="texto">Hoja con los movimientos en el orden en que se registraron. Si son muchos, sigue en la hoja siguiente.</p>
+       <div class="imprimir-campos">
+        <label><span>Fecha</span><input type="date" class="boton boton-mediano boton-blanco" id="imprimirDia"></label>
+        <label><span>Categoría</span><select class="boton boton-mediano boton-blanco" id="imprimirCat">
+          <option value="todos">Todas</option>
+          <option value="residentes">Residentes</option>
+          <option value="personal">Personales</option>
+          <option value="tercerizados">Tercerizados</option>
+          <option value="eventos">Visitas y eventos</option>
+         </select></label>
+        <label><span>Desde</span><input type="time" class="boton boton-mediano boton-blanco" id="imprimirDesde" value="00:00"></label>
+        <label><span>Hasta</span><input type="time" class="boton boton-mediano boton-blanco" id="imprimirHasta" value="00:00"></label>
+       </div>
+       <p class="nota">Con 00:00 y 00:00 imprime el día completo. Si «Hasta» no es posterior a «Desde», llega hasta esa hora del día siguiente (por ejemplo, un turno de noche de 18:00 a 06:00).</p>
+       <button class="boton boton-mediano boton-verde bi-printer bi-mr5" data-accion="imprimirDia">Vista previa</button>
+      </div>
+      
+      <div class="panel">
+       <h3 class="titulo bi-box-arrow-up bi-mr5">Guardar una copia</h3>
+       <p class="texto">Guarda los datos de Archivos (residentes, personal, tercerizados, reglamentos y tareas) en un solo archivo, para tenerlos en otro dispositivo.</p>
+       <label class="boton boton-mediano boton-blanco"><input type="checkbox" id="respaldoRegistros"> Incluir los registros recientes</label>
+       <div class="grupo-boton grupo-boton-horizontal">
+        <button class="boton boton-mediano boton-blanco bi-download bi-mr5" data-accion="respaldoDescargar">Descargar</button>
+        <button class="boton boton-mediano boton-verde bi-share bi-mr5" data-accion="respaldoCompartir">Compartir</button>
+       </div>
+       <p class="nota">El archivo no está cifrado: envíalo solo a dispositivos de confianza.</p>
+      </div>
+
+      <div class="panel">
+       <h3 class="titulo bi-box-arrow-in-down bi-mr5">Recuperar una copia</h3>
+       <p class="texto">Elige un archivo de respaldo guardado antes para cargar sus datos en este dispositivo.</p>
+       <button class="boton boton-mediano boton-blanco bi-upload bi-mr5" data-accion="respaldoImportar">Importar un respaldo</button>
+       <input type="file" id="respaldoArchivo" accept=".json,application/json" hidden>
+       <p class="nota">Importar reemplaza los datos de este dispositivo.</p>
+      </div>
+
+      <div class="panel">
+       <h3 class="titulo bi-brush bi-mr5">Apariencia</h3>
+       <p class="texto">Elige el color de la app. Se guarda solo en este dispositivo.</p>
+       <div class="tema-muestras" id="temaMuestras"></div>
+      </div>
+      
+      <div class="panel">
+       <h3 class="titulo bi-bell-fill bi-mr5">Sonido de alertas</h3>
+       <p class="texto">Elige el tono. Suena al llegar una alerta, se repite cada 30 segundos mientras siga a la vista y suena otra vez al volver a abrir la app. Se silencia con el botón del parlante de la alerta.</p>
+       <div class="tema-muestras" id="alertaTonos"></div>
+      </div>
+      
+      <!-- Datos de ejemplo (temporal: se borra junto con js/demo.js) -->
+      <div class="panel">
+       <h3 class="titulo">Datos de ejemplo</h3>
+       <div class="grupo-boton grupo-boton-horizontal">
+        <button class="boton boton-mediano boton-blanco" data-accion="demoCargar">Cargar ejemplo</button>
+        <button class="boton boton-mediano boton-rojo" data-accion="demoBorrar">Borrar todo</button>
+       </div>
+      </div>
+
+     </div>
+    </div>
+
+   </div>
+   <div class="footer">
+    <div class="botonera" id="botoneraInfo">
+     <button class="boton boton-mediano boton-blanco bi-card-list" data-accion="reglamentos" aria-label="Reglamentos"><span class="txt">Reglamentos</span></button>
+     <button class="boton boton-mediano boton-blanco bi-bookmark-check-fill" data-accion="tareas" aria-label="Tareas" disabled><span class="txt">Tareas</span></button>
+     <button class="boton boton-mediano boton-blanco bi-floppy" data-accion="respaldo" aria-label="Respaldo"><span class="txt">Respaldo</span></button>
+    </div>
+   </div>
+  </section>
+
+ </main>
+
+ <div id="alertas"></div>
+
+ <!-- Day.js local: se carga antes que los módulos -->
+ <script src="js/lib/dayjs.min.js"></script>
+ <script src="js/lib/relativeTime.js"></script>
+ <script src="js/lib/es.js"></script>
+ <script type="module" src="js/app.js"></script>
+</body>
+</html>

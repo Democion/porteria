@@ -1,0 +1,20 @@
+{
+	"id": "./index.html",
+	"name": "Control de portería",
+	"short_name": "Portería",
+	"description": "Control de ingresos y egresos de la portería: residentes, personal, tercerizados, visitas y eventos. Funciona sin internet.",
+	"lang": "es",
+	"start_url": "./index.html",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#112233",
+	"theme_color": "#1f2937",
+	"categories": ["business", "productivity", "utilities"],
+	"prefer_related_applications": false,
+	"icons": [
+		{ "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}
