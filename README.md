@@ -2,7 +2,7 @@
 
 Aplicación web para la **portería de un edificio de departamentos**. Se instala como app en el celular o la tablet (PWA), **funciona sin internet** y guarda todo **solo en el dispositivo**, sin servidor ni cuentas.
 
-**▶ Demo en vivo:** https://TU-USUARIO.github.io/porteria/
+**▶ Demo en vivo:** https://democion.github.io/porteria/
 
 > La demo carga datos de ejemplo **ficticios** en tu propio navegador. Nada se envía a ningún lado.
 
@@ -13,18 +13,6 @@ Aplicación web para la **portería de un edificio de departamentos**. Se instal
 - **Archivos** de residentes (con familia, vehículos y mascotas), personal y empresas tercerizadas (con su personal guardado).
 - **Información:** reglamentos, tareas con calendario y alertas con sonido, copia de seguridad, impresión de la hoja del día y apariencia (varios temas, incluido uno oscuro para la noche).
 - La regla de registros: se conservan 3 días corridos y se borra de a poco, no de golpe.
-
-## Probarla
-
-1. Abre la demo en tu celular o tablet.
-2. Menú del navegador → **Instalar aplicación** (en Chrome).
-3. Se cargan los datos de ejemplo. Para empezar vacío: **Info → Respaldo → Borrar todo**. Para volver al ejemplo: **Cargar ejemplo**.
-
-## Usarla como plantilla
-
-1. Toca **Use this template → Create a new repository**.
-2. En tu repositorio: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
-3. En 1 o 2 minutos tendrás tu propia dirección `https://TU-USUARIO.github.io/NOMBRE/`.
 
 ## Personalizar
 
