@@ -2,7 +2,7 @@
 
 Aplicación web para la **portería de un edificio de departamentos**. Se instala como app en el celular o la tablet (PWA), **funciona sin internet** y guarda todo **solo en el dispositivo**, sin servidor ni cuentas.
 
-**▶ Demo en vivo:** https://democion.github.io/porteria/
+**▶ Demo en vivo:** https://github.com/Democion/porteria.git
 
 > La demo carga datos de ejemplo **ficticios** en tu propio navegador. Nada se envía a ningún lado.
 
