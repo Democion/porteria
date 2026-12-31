@@ -1,0 +1,51 @@
+// Navegación entre secciones (deslizar), botón activo del header y pestañas.
+import { acciones } from './acciones.js';
+import { $, $$, emitir } from './utiles.js';
+
+const GRUPOS_TAB = ['tab-registro', 'tab-archivo', 'tab-info'];
+
+export const navegar = id => $(`#${id}`, $('main'))?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+
+function marcarActivo(id) {
+ $$('.boton', $('#navegacion')).forEach(b => {
+  const es = b.dataset.accion === id;
+  b.classList.toggle('activo', es);
+  b.disabled = es;
+ });
+}
+
+// El botón de la botonera y la pestaña comparten nombre: data-accion = id de la pestaña
+function paginarTab(btn) {
+ const tab = document.getElementById(btn.dataset.accion);
+ if (!tab) return;
+ const grupo = GRUPOS_TAB.find(c => tab.classList.contains(c));
+ $$('.' + grupo).forEach(t => t.classList.remove('activo'));
+ $$('.boton', btn.closest('[id^="botonera"]')).forEach(b => b.disabled = false);
+ btn.disabled = true;
+ tab.classList.add('activo');
+ emitir('tab', tab);
+}
+
+export function iniciarNavegacion() {
+ const irA = id => () => navegar(id);
+ acciones({
+  busqueda() { navegar('busqueda'); setTimeout(() => $('#buscar')?.focus(), 700); },
+  registro: irA('registro'),
+  archivo: irA('archivo'),
+  info: irA('info'),
+  registroResidentes: paginarTab,
+  registroPersonales: paginarTab,
+  registroTercerizados: paginarTab,
+  registroVisitas: paginarTab,
+  archivoResidentes: paginarTab,
+  archivoPersonales: paginarTab,
+  archivoTercerizados: paginarTab,
+  tareas: paginarTab,
+  reglamentos: paginarTab,
+  respaldo: paginarTab
+ });
+ const observador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => { if (e.isIntersecting) marcarActivo(e.target.id); });
+ }, { root: $('main'), threshold: 0.6 });
+ $$('.pagina').forEach(s => observador.observe(s));
+}
