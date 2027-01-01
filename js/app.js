@@ -24,6 +24,9 @@ D.asegurarIdsPersonal();
 cargar();
 iniciarTema();
 
+const versionApp = document.getElementById('versionApp');
+if (versionApp) versionApp.textContent = self.VERSION_APP;
+
 iniciarNavegacion();
 iniciarTarjetas();
 iniciarAlertas();
