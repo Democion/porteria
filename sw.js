@@ -1,9 +1,10 @@
-const VERSION = 'porteria-v1';
+importScripts('version.js'); // define self.VERSION_APP
+const VERSION = 'porteria-' + self.VERSION_APP;
 
 const ARCHIVOS = [
  './', 'index.html', 'manifest.json',
  'css/boton.css', 'css/estilos.css', 'css/tarjeta.css', 'css/tema.css', 'css/formulario.css', 'css/impresion.css',
- 'css/iconos.css', 'fuentes/iconos.woff', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png', 'iconos/icono-apple-180.png',
+ 'version.js', 'css/iconos.css', 'fuentes/iconos.woff', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png', 'iconos/icono-apple-180.png',
  'js/lib/dayjs.min.js', 'js/lib/relativeTime.js', 'js/lib/es.js','js/acciones.js',
  'js/app.js','js/alertas.js', 'js/archivos.js','js/datos.js',
  'js/demo.js','js/datos-ejemplo.js', 'js/estado.js','js/eventos.js', 'js/fechas.js', 'js/impresion.js', 'js/items.js', 'js/movimientos.js','js/cabeceras.js',
