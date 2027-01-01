@@ -6,6 +6,7 @@
  <meta name="theme-color" content="#1f2937">
  <script>try { document.documentElement.dataset.tema = localStorage.getItem('porteria:tema') || 'azul'; } catch (e) {}</script>
  <title>Portería de Legacy</title>
+ <script src="version.js"></script>
  <link rel="manifest" href="manifest.json">
  <link rel="icon" type="image/png" href="iconos/icono-192.png">
  <link rel="apple-touch-icon" href="iconos/icono-apple-180.png">
@@ -327,6 +328,12 @@
        <h3 class="titulo bi-bell-fill bi-mr5">Sonido de alertas</h3>
        <p class="texto">Elige el tono. Suena al llegar una alerta, se repite cada 30 segundos mientras siga a la vista y suena otra vez al volver a abrir la app. Se silencia con el botón del parlante de la alerta.</p>
        <div class="tema-muestras" id="alertaTonos"></div>
+      </div>
+
+      <div class="panel">
+       <h3 class="titulo bi-info-lg bi-mr5">Acerca de</h3>
+       <p class="texto">Portería · versión <strong id="versionApp"></strong></p>
+       <p class="nota">Código abierto (licencia MIT).</p>
       </div>
       
       <!-- Datos de ejemplo (temporal: se borra junto con js/demo.js) -->
