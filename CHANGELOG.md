@@ -2,7 +2,7 @@
 
 Formato de versiones: MAYOR.MENOR.PARCHE (ver «Versiones» en el README).
 
-## 1.0.0 — 2026-12-31
+## 1.0.3 — 2026-12-31
 
 Primera versión pública.
 
