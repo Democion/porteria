@@ -5,7 +5,7 @@ import { abrirFormulario } from './formulario.js';
 import { ahora, hora, hoyTexto, mesDe, nombreMes, casillasMes, diaSemana, sumarDias, fechaLarga } from './fechas.js';
 import { $, emitir, alEmitir, nombreCompleto } from './utiles.js';
 import { contadorNuevoHtml, diaCasillaHtml, tareaItemHtml, calendarioHtml } from './plantilla.js';
-import { navegar } from './navegacion.js';
+import { navegarYEsperar } from './navegacion.js';
 
 const SEMANA = [[1, 'Lun'], [2, 'Mar'], [3, 'Mié'], [4, 'Jue'], [5, 'Vie'], [6, 'Sáb'], [0, 'Dom']];
 const ICONOS = [['bookmark-check-fill', 'Tarea'], ['brush-fill', 'Limpieza'], ['droplet-fill', 'Regar'], ['key-fill', 'Llaves'], ['lightning-charge-fill', 'Generadores'], ['arrow-down-up', 'Ascensores'], ['sun-fill', 'Terraza'], ['bell-fill', 'Aviso']];
@@ -163,14 +163,13 @@ export function verTarea(id) {
  mes = mesDe(sel);
  pintar();
  $('#botoneraInfo [data-accion="tareas"]')?.click();
- navegar('info');
- setTimeout(() => {
+ navegarYEsperar('info').then(() => { // se espera a llegar: otro desplazamiento a mitad de camino lo interrumpe y rebota
   const li = document.getElementById(`tarea-${id}`);
   if (!li) return;
-  li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  li.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
   li.classList.add('resaltado');
   li.addEventListener('animationend', () => li.classList.remove('resaltado'), { once: true });
- }, 500);
+ });
 }
 
 export function iniciarTareas() {
