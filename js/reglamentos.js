@@ -5,7 +5,7 @@ import { acciones } from './acciones.js';
 import { abrirFormulario } from './formulario.js';
 import { ahora } from './fechas.js';
 import { $, $$, emitir, alEmitir } from './utiles.js';
-import { navegar } from './navegacion.js';
+import { navegarYEsperar } from './navegacion.js';
 import { avisar } from './alertas.js';
 import { reglamentosHtml, contadorNuevoHtml } from './plantilla.js';
 
@@ -70,14 +70,13 @@ export function iniciarReglamentos() {
     verReglamento: b => {
    if (b.closest('[contenteditable]')) return; // dentro del editor solo se edita
    document.querySelector('#botoneraInfo [data-accion="reglamentos"]').click();
-   navegar('info');
-   setTimeout(() => {
+   navegarYEsperar('info').then(() => { // se espera a llegar antes de desplazar dentro de la sección
     const t = document.getElementById(`reglamento-${b.dataset.id}`);
     if (!t) return avisar('Ese reglamento ya no existe');
-    t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    t.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
     t.classList.add('resaltado');
     t.addEventListener('animationend', () => t.classList.remove('resaltado'), { once: true }); // quita el resalte al terminar el destello
-   }, 500);
+   });
   },
   reglamentoEditar: b => form(D.obtener('reglamentos', b.dataset.id)),
   reglamentoEliminar: b => {
