@@ -6,6 +6,25 @@ const GRUPOS_TAB = ['tab-registro', 'tab-archivo', 'tab-info'];
 
 export const navegar = id => $(`#${id}`, $('main'))?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
 
+// Va a una sección y avisa cuando ya llegó y se quedó quieta. El desplazamiento suave tarda: si se hace otro
+// desplazamiento antes de que termine, lo interrumpe y el imán (scroll-snap) puede devolver a la sección anterior.
+export function navegarYEsperar(id) {
+ navegar(id);
+ const main = $('main'), pagina = $(`#${id}`, main);
+ return new Promise(resolver => {
+  const inicio = performance.now();
+  let ultimo = -1, quieto = 0;
+  const revisar = () => {
+   const llego = !pagina || Math.abs(pagina.getBoundingClientRect().left - main.getBoundingClientRect().left) < 2;
+   quieto = main.scrollLeft === ultimo ? quieto + 1 : 0; // cuadros seguidos sin moverse
+   ultimo = main.scrollLeft;
+   if ((llego && quieto >= 3) || performance.now() - inicio > 2500) return resolver();
+   requestAnimationFrame(revisar);
+  };
+  requestAnimationFrame(revisar);
+ });
+}
+
 function marcarActivo(id) {
  $$('.boton', $('#navegacion')).forEach(b => {
   const es = b.dataset.accion === id;
